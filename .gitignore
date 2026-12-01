@@ -1,0 +1,17 @@
+# Generated output (rerun preparing_data.py / plotplot.py)
+skim/
+plots/
+tests/plots/
+models/
+
+# ROOT files and Python cache
+*.root
+__pycache__/
+*.pyc
+
+# Editor / tool settings and credentials
+.vscode/
+.claude/
+.codex/
+.agents/
+.aws/
