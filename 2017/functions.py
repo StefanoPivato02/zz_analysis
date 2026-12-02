@@ -16,6 +16,7 @@ from configuration import (
     SKIM_TREE,
     TREES,
     Z_MASS,
+    FEATURES,
     skim_path,
 )
 
@@ -54,7 +55,6 @@ def load_metainfo(sample):
     with uproot.open(root_path) as root_file:
         metainfo = root_file[tree_path]
         return metainfo.arrays(GENERAL_INFO,library="np")
-
 
 
 
@@ -238,3 +238,29 @@ def load_skim(sample, channels, columns=None):
         with uproot.open(path) as f:
             parts.append(f[SKIM_TREE].arrays(columns, library="np"))
     return {key: np.concatenate([p[key] for p in parts]) for key in parts[0]}
+
+
+# ---------------------------------------------------------------------------
+# BDT functions
+# ---------------------------------------------------------------------------
+def load_dataset(channels):
+    """
+    Prepare the objects for the BDT.
+     - X is a (n_events, n_features) matrix; 
+     - y is an array with 1=LL (else 0);
+     - w is an array with the physical weights for each event.
+    """
+    data = {s: load_skim(s, channels, FEATURES + ["weights"]) for s in SAMPLES}
+    X_parts, y_parts, w_parts = [], [], []
+    for sample in SAMPLES:
+        cols = data[sample]
+        x_sample = np.column_stack([cols[f] for f in FEATURES])
+        X_parts.append(x_sample)
+        label = 1 if sample == "LL" else 0
+        y_sample = np.full(len(cols["weights"]), label)
+        y_parts.append(y_sample)
+        w_parts.append(cols["weights"])
+    X = np.concatenate(X_parts)
+    y = np.concatenate(y_parts)
+    w = np.concatenate(w_parts)
+    return X, y, w

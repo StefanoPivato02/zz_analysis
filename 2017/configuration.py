@@ -182,3 +182,17 @@ PLOTS["cos_theta_3"] = {"bins": (20, -1, 1), "xlabel": r"$\cos\theta_3$", "unit"
 PLOTS["cos_theta_star1"] = {"bins": (20, -1, 1), "xlabel": r"$\cos\theta^{*}(Z_1)$", "unit": "", "group": "angular"}
 PLOTS["cos_theta_star2"] = {"bins": (20, -1, 1), "xlabel": r"$\cos\theta^{*}(Z_2)$", "unit": "", "group": "angular"}
 PLOTS["delta_yy"] = {"bins": (20, 0, 4), "xlabel": r"$|\Delta y _{ZZ}|$", "unit": "", "group": "angular"}
+
+
+
+# ---------------------------------------------------------------------------
+# BDT configuration.
+# Setting up the columns used for the training -> token from angular_variables
+# ---------------------------------------------------------------------------
+
+FEATURES = [
+    "cos_theta_1",
+    "cos_theta_3",
+    "cos_theta_star1",
+    "delta_yy",
+]
